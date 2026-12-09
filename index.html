@@ -1,1306 +1,706 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="canonical" href="https://benevolentbandwidth.org/" />
-    <meta property="og:url" content="https://benevolentbandwidth.org/">
-    <meta property="og:title" content="The Benevolent Bandwidth Foundation">
-    <meta property="og:description" content="We build AI tools and platforms that help nonprofits and NGOs do more with less, so they can focus on what matters most -- their mission.">
-    <meta property="og:image" content="https://benevolentbandwidth.org/logo.PNG">
-    <title>Benevolent Bandwidth Foundation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2C3E50;
-            --teal: #4A9B9B;
-            --accent: #164c4d;
-            --cream: #FAF7F2;
-            --dark-cream: #F5EFE6;
-            --border: #e2e8f0;
-            --text: #2C3E50;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Work Sans', sans-serif;
-            line-height: 1.6;
-            color: var(--primary);
-            background-color: var(--cream);
-            margin: 0;
-            padding: 0;
-        }
-
-        /* Typography - Consistent with backlog.html */
-        h1, h2, h3, h4, .section-title {
-            font-family: 'Crimson Pro', serif;
-            font-weight: 700;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-        }
-
-        h2, .section-title {
-            font-size: 2.8rem;
-        }
-
-        h3 {
-            font-size: 1.8rem;
-        }
-
-        h4 {
-            font-size: 1.4rem;
-        }
-
-        /* Navigation Bar */
-                nav {
-            background: white;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 18px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 20px;
-        }
-
-        nav .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        nav .logo-section img {
-            height: 60px;
-            width: auto;
-        }
-
-        nav .logo-text {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--primary);
-        }
-
-        nav .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        nav .nav-links a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        nav .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .mobile-menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: var(--primary);
-            cursor: pointer;
-        }
-
-        @media (max-width: 768px) {
-            .mobile-menu-toggle {
-                display: block;
-            }
-
-            nav .nav-links {
-                display: none;
-                position: absolute;
-                top: 70px;
-                left: 0;
-                right: 0;
-                background: white;
-                flex-direction: column;
-                padding: 20px;
-                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            }
-
-            nav .nav-links.active {
-                display: flex;
-            }
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--teal) 100%);
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 12px;
-            color: white;
-            font-weight: 700;
-        }
-
-        .subtitle {
-            font-size: 1.3rem;
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 400;
-            max-width: 700px;
-            margin: 0 auto 30px auto;
-        }
-
-        /* Mission & Vision Boxes */
-        .mission-vision-container {
-            max-width: 1200px;
-            margin: 60px auto;
-            padding: 40px 20px;
-            background-color: #fff;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-
-        .mission-vision-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        .mission-box {
-            padding: 32px;
-            border-radius: 16px;
-            background: rgba(248, 250, 252, 0.95);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            text-align: left;
-        }
-
-        .mission-box-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .mission-box-header svg {
-            width: 24px;
-            height: 24px;
-            margin-right: 12px;
-            color: #1d4d4f;
-        }
-
-        .mission-box h3 {
-            font-size: 0.875rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #64748b;
-            margin: 0;
-            font-family: 'Work Sans', sans-serif;
-        }
-
-        .mission-box p {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #334155;
-            margin: 0;
-        }
-
-        .mission-box p span {
-            color: #1d4d4f;
-            font-weight: 600;
-        }
-
-        .vision-box {
-            padding: 32px;
-            border-radius: 16px;
-            background: rgba(248, 250, 252, 0.95);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            text-align: left;
-        }
-
-        .vision-box-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .vision-box-header svg {
-            width: 24px;
-            height: 24px;
-            margin-right: 12px;
-            color: #1d4d4f;
-        }
-
-        .vision-box h3 {
-            font-size: 0.875rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #64748b;
-            margin: 0;
-            font-family: 'Work Sans', sans-serif;
-        }
-
-        .vision-box p {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #334155;
-            margin: 0;
-        }
-
-        .vision-box p span {
-            color: #1d4d4f;
-            font-weight: 600;
-        }
-
-        .charter-link {
-            margin-top: 30px;
-            text-align: center;
-        }
-
-        @media (max-width: 768px) {
-            .mission-vision-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 15px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            margin: 10px;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            padding: 14px 32px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-            display: inline-block;
-            border: none;
-            box-shadow: 0 4px 12px rgba(22, 76, 77, 0.3);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-light);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(22, 76, 77, 0.4);
-        }
-
-        /* Lucide Icons */
-        .lucide-icon {
-            width: 24px;
-            height: 24px;
-            stroke: currentColor;
-            stroke-width: 2;
-            fill: none;
-        }
-
-        .icon-large {
-            width: 48px;
-            height: 48px;
-        }
-
-        .icon-medium {
-            width: 32px;
-            height: 32px;
-        }
-
-        .btn-outline {
-            border: 2px solid var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--primary);
-            color: #fff;
-        }
-
-        /* Content Sections */
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        .wide-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        /* Dark section for visual rhythm */
-        .section-dark {
-            background-color: var(--primary-dark);
-            color: white;
-            padding: 50px 20px;
-        }
-
-        .section-dark h2,
-        .section-dark .section-title {
-            color: white;
-        }
-
-        .section-dark p {
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        .section-title {
-            font-size: 2.8rem;
-            color: var(--primary);
-            text-align: center;
-            margin-bottom: 30px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        /* Tighter Spacing */
-        .container, .wide-container {
-            padding: 40px 20px;
-        }
-
-        div[style*="margin-top: 60px"] {
-            margin-top: 40px !important;
-        }
-
-        /* Mission & Vision Section */
-        .mission-vision-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin: 40px 0;
-        }
-
-        .mission-vision-card {
-            background: linear-gradient(135deg, rgba(74, 155, 155, 0.1) 0%, rgba(74, 155, 155, 0.05) 100%);
-            padding: 40px;
-            border-radius: 20px;
-            border: 2px solid rgba(74, 155, 155, 0.3);
-            transition: transform 0.3s ease;
-        }
-
-        .mission-vision-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .mission-vision-card h3 {
-            color: var(--primary);
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-        }
-
-        .mission-vision-card .icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
-
-        /* What We Do Section - Numbered Steps */
-        .process-flow {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin: 30px 0;
-            position: relative;
-        }
-
-        .process-flow::before {
-            content: '';
-            position: absolute;
-            top: 60px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(to right, var(--primary-light), var(--primary));
-            z-index: 0;
-        }
-
-        .process-step {
-            background: #fff;
-            padding: 25px 20px;
-            border-radius: 12px;
-            border: 2px solid var(--primary);
-            text-align: center;
-            transition: transform 0.3s ease;
-            position: relative;
-            z-index: 1;
-        }
-
-        .process-step:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(22, 76, 77, 0.2);
-            border-color: var(--primary-light);
-        }
-
-        .process-step-number {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            font-size: 1.2rem;
-            line-height: 40px;
-            margin-bottom: 15px;
-        }
-
-        .process-arrow {
-            display: none;
-        }
-
-        /* Organizational Structure -- three roles in one row on desktop */
-        .org-structure {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-            margin: 40px 0;
-            align-items: stretch;
-        }
-
-        .org-structure .org-card {
-            min-width: 0;
-            padding: 28px 14px;
-        }
-
-        .org-structure .org-card h4 {
-            font-size: 1.1rem;
-        }
-
-        .org-structure .org-card p {
-            font-size: 0.92rem;
-            line-height: 1.45;
-            overflow-wrap: break-word;
-        }
-
-        @media (max-width: 768px) {
-            .org-structure {
-                grid-template-columns: 1fr;
-            }
-
-            .org-structure .org-card {
-                padding: 40px 30px;
-            }
-
-            .org-structure .org-card h4 {
-                font-size: 1.2rem;
-            }
-
-            .org-structure .org-card p {
-                font-size: inherit;
-            }
-        }
-
-        .org-card {
-            background: #fff;
-            padding: 40px 30px;
-            border-radius: 12px;
-            border: 2px solid var(--primary);
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-
-        .org-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-
-        .org-card .icon {
-            display: none;
-        }
-
-        .org-card svg {
-            display: none;
-        }
-
-        .org-badge {
-            display: inline-block;
-            width: 50px;
-            height: 50px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            font-size: 1.5rem;
-            line-height: 50px;
-            margin: 0 auto 15px;
-            text-align: center;
-        }
-
-        .org-card h4 {
-            color: var(--primary);
-            margin-bottom: 10px;
-            font-size: 1.2rem;
-        }
-
-        .org-card p {
-            color: #666;
-        }
-
-        .process-step .icon {
-            display: none;
-        }
-
-        .process-step svg {
-            display: block;
-            margin: 0 auto 15px;
-        }
-
-        .process-step h4 {
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        /* Principles Card - 2 Column Grid */
-        .principles-list {
-            list-style: none;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .principles-list li {
-            padding: 20px;
-            border-left: 4px solid var(--primary);
-            background: #f9f9f9;
-            border-radius: 8px;
-            font-size: 1.05rem;
-            transition: all 0.3s ease;
-        }
-
-        .principles-list li:hover {
-            background: #fff;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transform: translateX(5px);
-        }
-
-        @media (max-width: 768px) {
-            .principles-list {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Team Section */
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin: 40px 0;
-        }
-
-        .team-member {
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-
-        .team-member:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-
-        .team-member .avatar,
-        .team-member .avatar-placeholder {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            margin: 0 auto 15px;
-            border: 3px solid var(--primary);
-            object-fit: cover;
-            display: block;
-        }
-
-        .team-member .avatar-placeholder {
-            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        .team-member h4 {
-            color: var(--primary);
-            margin: 15px 0 5px 0;
-        }
-
-        .team-member .role {
-            color: var(--accent);
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .team-member p {
-            font-size: 0.95rem;
-            color: #666;
-            line-height: 1.5;
-        }
-
-        /* Roles Section */
-        .roles-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin: 40px 0;
-        }
-
-        .role-card {
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            border: 2px solid var(--primary);
-            transition: transform 0.3s ease;
-        }
-
-        .role-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.1);
-        }
-
-        .role-card h3 {
-            color: var(--primary);
-            margin-bottom: 20px;
-            font-size: 1.4rem;
-        }
-
-        .role-card ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .role-card ul li {
-            padding: 10px 0 10px 25px;
-            position: relative;
-            color: #555;
-        }
-
-        .role-card ul li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-weight: bold;
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin: 40px 0;
-        }
-
-        .project-card {
-            background: #fff;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .project-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(30, 64, 175, 0.12);
-        }
-
-        /* Status Badges */
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 10px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .status-badge::before {
-            content: '';
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .status-live {
-            color: #10b981;
-        }
-
-        .status-live::before {
-            background: #10b981;
-        }
-
-        .status-development {
-            color: #f59e0b;
-        }
-
-        .status-development::before {
-            background: #f59e0b;
-        }
-
-        /* Testimonials */
-        .testimonials {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-        }
-
-        .testimonial {
-            background: #f9f9f9;
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin: 10px 0;
-            border-left: 4px solid var(--primary);
-            font-style: italic;
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            font-style: normal;
-            color: var(--primary);
-            margin-top: 8px;
-            font-size: 0.9rem;
-        }
-
-        .project-card h3 {
-            color: var(--primary);
-            font-size: 1.5rem;
-            margin-bottom: 8px;
-        }
-
-        .project-card h3 + .status-badge {
-            display: block;
-            margin-bottom: 15px;
-        }
-
-        .project-card p {
-            color: #555;
-            line-height: 1.7;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #164c4d;
-            color: #fff;
-            text-align: center;
-            padding: 40px 20px;
-            margin-top: 60px;
-            font-family: 'Work Sans', sans-serif;
-        }
-
-        footer a {
-            color: #fff;
-            text-decoration: underline;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            .subtitle {
-                font-size: 1.2rem;
-            }
-
-            .process-flow {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .process-flow::before {
-                display: none;
-            }
-
-            .process-step-number {
-                margin-bottom: 10px;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benevolent Bandwidth Foundation · AI for Nonprofits</title>
+  <meta name="description" content="We teach nonprofit teams to use AI, and we build the open-source AI agents and tools they need.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://benevolentbandwidth.org/">
+  <meta property="og:title" content="Benevolent Bandwidth Foundation · AI for Nonprofits">
+  <meta property="og:description" content="We teach nonprofit teams to use AI, and we build the open-source AI agents and tools they need.">
+  <meta property="og:image" content="https://benevolentbandwidth.org/logo.PNG">
+  <meta name="theme-color" content="#072627">
+  <link rel="icon" type="image/png" href="assets/img/b2-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- NAVIGATION BAR -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo-section">
-                <img src="logo.PNG" alt="Benevolent Bandwidth Foundation" onerror="this.style.display='none'">
+  <!-- ===================================================== NAV -->
+  <header class="nav" data-nav>
+    <div class="nav__inner container">
+      <a class="nav__brand" href="#top" aria-label="Benevolent Bandwidth home">
+        <img class="nav__mark nav__mark--light" src="assets/img/b2-mark-white.png" alt="" width="34" height="32">
+        <img class="nav__mark nav__mark--dark" src="assets/img/b2-mark.png" alt="" width="34" height="32">
+        <span class="nav__wordmark">Benevolent Bandwidth</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#work">What we do</a>
+        <a href="#givelight">Impact</a>
+        <a href="#academy">Academy</a>
+        <a href="#open-source">Open source</a>
+        <a href="#people">People</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary btn--sm" href="#partner">Partner with us</a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav__drawer" data-nav-drawer>
+      <a href="#work">What we do</a>
+      <a href="#givelight">Impact</a>
+      <a href="#academy">Academy</a>
+      <a href="#open-source">Open source</a>
+      <a href="#people">People</a>
+      <a class="btn btn--primary" href="#partner">Partner with us</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================================================== HERO -->
+    <section class="hero theme-dark" id="top">
+      <canvas class="hero__canvas" data-signal aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <a class="announce" href="#academy" data-hero-item>
+            <span class="announce__dot" aria-hidden="true"></span>
+            <span class="announce__label">GenAI Academy · Cohort 2 starts Jan 30</span>
+            <span class="announce__cta">Save a seat <span aria-hidden="true">→</span></span>
+          </a>
+
+          <h1 class="hero__title" data-split>
+            Big&#8209;company AI, <em>built for nonprofits.</em>
+          </h1>
+
+          <p class="hero__lead" data-hero-item>
+            We teach nonprofit teams to use AI, and we build the open-source agents and tools they need. Volunteer-built, privacy-first, and theirs to keep.
+          </p>
+
+          <div class="hero__ctas" data-hero-item>
+            <a class="btn btn--primary btn--lg" href="#partner" data-magnetic>
+              Partner with us
+              <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#open-source">See what we've built</a>
+          </div>
+
+          <ul class="hero__proof" data-hero-item>
+            <li><span class="tick" aria-hidden="true"></span>Registered 501(c)(3)</li>
+            <li><span class="tick" aria-hidden="true"></span>Open source, MIT licensed</li>
+            <li><span class="tick" aria-hidden="true"></span>Nonprofits own their data</li>
+          </ul>
+        </div>
+
+        <!-- Product composition -->
+        <div class="hero__stage" data-parallax-root aria-hidden="true">
+          <div class="win" data-parallax="0.6">
+            <div class="win__bar"><i></i><i></i><i></i><span>GenAI Academy for Nonprofits</span></div>
+            <div class="win__body">
+              <p class="win__eyebrow">Cohort 2 · January 2027 · Four live sessions</p>
+              <ol class="win__list" data-cycle>
+                <li><b>1</b><span>AI foundations &amp; prompting</span><em>Donor letter</em></li>
+                <li><b>2</b><span>Vibe coding a useful tool</span><em>Grant tracker</em></li>
+                <li><b>3</b><span>Build an impact dashboard</span><em>Live dashboard</em></li>
+                <li><b>4</b><span>Agentic AI with n8n</span><em>Workflow agent</em></li>
+              </ol>
             </div>
-            <button class="mobile-menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#team">Team</a></li>
-                <li><a href="https://docs.google.com/forms/d/1JCeX_p8Zzsg2FGJw3Z60OV-qwlIaP7EBGSNStcCvLdY/edit" target="_blank">Collaborate</a></li>
-                <li><a href="terms.html">Terms</a></li>
-                <li><a href="privacy.html">Privacy</a></li>
+          </div>
+
+          <div class="console" data-parallax="1.2">
+            <div class="console__head">
+              <span class="console__avatar"><img src="assets/img/b2-mark-white.png" alt=""></span>
+              <div><strong>GiveLight intake agent</strong><small><span class="live-dot"></span>Live on WhatsApp</small></div>
+            </div>
+            <ul class="console__log" data-log>
+              <li data-icon="in">Certificate received · Bangladesh</li>
+              <li data-icon="run">Reading document · 3 pages</li>
+              <li data-icon="run">Checking date of death against story</li>
+              <li data-icon="warn">Signs of editing found</li>
+              <li data-icon="flag">Sent to a GiveLight reviewer</li>
             </ul>
+          </div>
+
+          <div class="chip chip--float chip--a" data-parallax="1.8">
+            <span class="chip__num">91%</span><span>of forgeries caught</span>
+          </div>
+          <div class="chip chip--float chip--b" data-parallax="1.5">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-1 11.5-3.2-3.2 1.1-1.1L9 11.3l4.6-4.6 1.1 1.1L9 13.5Z" fill="currentColor"/></svg>
+            <span>A person makes every decision</span>
+          </div>
         </div>
-    </nav>
+      </div>
 
-    <!-- HERO SECTION -->
-    <div class="hero">
-        <h1>The Benevolent Bandwidth Foundation</h1>
-        <p class="subtitle">AI for Nonprofits</p>
-        <p class="subtitle" style="margin-bottom: 30px; font-size: 1.1rem; max-width: 900px;">We build AI-powered tools and platforms that help nonprofits and NGOs do more with less. We also educate nonprofit leaders and teams to understand, adopt, and stay current with AI so they can stay focused on what matters most: their mission.</p>
-    </div>
-
-    <!-- MISSION & VISION SECTION -->
-    <div class="mission-vision-container">
-        <div class="mission-vision-grid">
-            <!-- Mission Box -->
-            <div class="mission-box">
-                <div class="mission-box-header">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    </svg>
-                    <h3>Our Mission</h3>
-                </div>
-                <p>We build AI tools and platforms exclusively for nonprofits and NGOs, and we educate their teams to adopt and stay current with AI -- helping them <span>automate operations, amplify impact, and serve more people</span> with the resources they have.</p>
-            </div>
-
-            <!-- Vision Box -->
-            <div class="vision-box">
-                <div class="vision-box-header">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="2" y1="12" x2="22" y2="12"></line>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                    </svg>
-                    <h3>Our Vision</h3>
-                </div>
-                <p>A world where <span>every nonprofit has access to the same AI capabilities</span> as the world's largest organizations -- and the expertise to use them effectively.</p>
-            </div>
+      <div class="hero__marquee" aria-label="Where our advisors and volunteers have built AI and data systems">
+        <p class="hero__marquee-label">Our advisors and volunteers have built AI and data at</p>
+        <div class="marquee" data-marquee>
+          <div class="marquee__track">
+            <span>Capital One</span><span>PayPal</span><span>Google Cloud</span><span>Amazon</span><span>Fidelity Investments</span><span>Georgetown University</span><span>Boston College</span><span>Northeastern University</span><span>MITRE</span><span>Visa</span><span>JP Morgan Chase</span><span>Allen Institute for AI</span><span>DataKind</span>
+          </div>
         </div>
-        <div class="charter-link">
-            <a href="https://docs.google.com/document/d/1wXAiCFc7k901R__gI42fFIm-_Ok5x-HID5bP4tAPFlE/edit?tab=t.0" target="_blank" class="btn btn-outline">Read our Charter & Operating Principles</a>
+      </div>
+    </section>
+
+    <!-- ===================================================== PROBLEM -->
+    <section class="section problem" id="problem">
+      <div class="container problem__grid">
+        <div class="problem__copy">
+          <p class="eyebrow" data-reveal>The problem</p>
+          <h2 class="h2" data-reveal>Adoption has outrun <em>ability.</em></h2>
+          <p class="lead" data-reveal>
+            Nearly every nonprofit has tried AI. Very few have made it work. Most want to use it but don't know how to fit it into their work, and can't afford to pay someone to do it for them.
+          </p>
+          <p class="body" data-reveal>
+            Budget explains much of the gap. Nonprofits above $1M adopt AI at nearly twice the rate of smaller ones: <strong>66% vs. 34%.</strong> The organizations closest to their communities are the ones being left behind.
+          </p>
+
+          <dl class="mini-stats" data-reveal-group>
+            <div class="mini-stat" data-reveal>
+              <dt><span data-count="57">57</span>%</dt>
+              <dd>have no dedicated AI budget</dd>
+            </div>
+            <div class="mini-stat" data-reveal>
+              <dt><span data-count="37">37</span>%</dt>
+              <dd>don't train staff on the AI tools they already have</dd>
+            </div>
+            <div class="mini-stat" data-reveal>
+              <dt><span data-count="58">58</span>%</dt>
+              <dd>have no AI roadmap</dd>
+            </div>
+          </dl>
+          <p class="source" data-reveal>Sources: 2026 State of Nonprofit AI (Forvis Mazars); Virtuous &amp; Fundraising.AI, 2026; TechSoup &amp; Tapp Network, 2025.</p>
         </div>
-    </div>
 
-    <div style="margin-top: 60px;"></div>
+        <figure class="dots-card" data-reveal data-dots>
+          <figcaption class="dots-card__head">
+            <span class="dots-card__title">Out of every 100 nonprofits</span>
+          </figcaption>
+          <div class="dots" role="img" aria-label="92 of 100 nonprofits use AI in some form. Only 7 of 100 see major impact."></div>
+          <div class="dots-card__legend">
+            <div class="legend-item">
+              <span class="legend-swatch legend-swatch--use"></span>
+              <span class="legend-num"><span data-count="92">92</span></span>
+              <span class="legend-text">use AI in some form</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch legend-swatch--impact"></span>
+              <span class="legend-num"><span data-count="7">7</span></span>
+              <span class="legend-text">see major impact</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
 
-    <!-- HOW WE CREATE IMPACT SECTION -->
-    <div id="about" class="wide-container" style="background-color: #fff; border-radius: 12px; padding: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-        <h2 class="section-title">How We Create Impact</h2>
-        <div class="process-flow">
-            <div class="process-step">
-                <div class="process-step-number">1</div>
-                <h4>Partner with Nonprofits</h4>
-                <p>We identify nonprofits and NGOs where AI can unlock meaningful operational leverage and mission impact</p>
-            </div>
-            <div class="process-step">
-                <div class="process-step-number">2</div>
-                <h4>Build & Deploy Tools</h4>
-                <p>We build AI tools, agentic platforms, and custom solutions tailored to nonprofit workflows and constraints</p>
-            </div>
-            <div class="process-step">
-                <div class="process-step-number">3</div>
-                <h4>Educate & Enable</h4>
-                <p>We train nonprofit leaders and teams to adopt and sustain AI -- no technical background required</p>
-            </div>
-            <div class="process-step">
-                <div class="process-step-number">4</div>
-                <h4>Scale What Works</h4>
-                <p>We share what we learn openly so the entire sector benefits and AI adoption accelerates across nonprofits</p>
-            </div>
+    <!-- ===================================================== WHAT WE DO -->
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>What we do</p>
+          <h2 class="h2" data-reveal>Teach. Automate. <em>Build.</em></h2>
+          <p class="lead section-head__lead" data-reveal>
+            Three programs, one goal: every nonprofit gets the same AI capabilities as the world's largest organizations, and the know-how to use them well.
+          </p>
         </div>
-    </div>
 
-    <div style="margin-top: 60px;"></div>
+        <div class="pillars" data-reveal-group>
+          <article class="pillar" data-reveal data-spotlight>
+            <div class="pillar__top">
+              <span class="pillar__verb">Teach</span>
+              <span class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9.5V15"/></svg>
+              </span>
+            </div>
+            <h3 class="h3">GenAI Academy for Nonprofits</h3>
+            <p>Live, hands-on AI training for nonprofit staff, taught by volunteers who build AI for a living. No technical background required. Everyone leaves with a working tool.</p>
+            <a class="link-arrow" href="#academy">Join Cohort 2 <span aria-hidden="true">→</span></a>
+          </article>
 
-    <!-- CORE PRINCIPLES -->
-    <div class="container" style="background-color: #fff; border-radius: 12px; padding: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-        <h2 class="section-title">The b² Principles</h2>
-        <ul class="principles-list">
-            <li><strong>Problem First:</strong> We build useful tools that are practical, usable, easy to adopt. We start with the problem not the solution or technology</li>
-            <li><strong>Privacy Non-negotiable:</strong> We never collect personal data, no tracking, and we never sell or share data</li>
-            <li><strong>Public Benefit:</strong> We use AI for public benefit, prioritizing safety over speed, focus on fairness, and real-world positive impact on humans</li>
-            <li><strong>Open Source by Default:</strong> Code, docs, and decisions are transparent</li>
-            <li><strong>Neutrality:</strong> We are neutral. We do not support any political positions, candidates, agendas, or ideologies</li>
-            <li><strong>Humble & Curious:</strong> We are humble, love learning and are genuinely curious. We invite feedback, own mistakes, and pivot when evidence points to a new direction</li>
-            <li><strong>Inclusive Community:</strong> We are an open and inclusive community. We are open to anyone who wants to contribute. We provide support and stand on each other's shoulders</li>
-            <li><strong>Source Ideas Anywhere:</strong> We source ideas from anywhere as long as it adheres to the principles above</li>
+          <article class="pillar pillar--feature" data-reveal data-spotlight>
+            <div class="pillar__top">
+              <span class="pillar__verb">Automate</span>
+              <span class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg>
+              </span>
+            </div>
+            <h3 class="h3">b² Agent Platform</h3>
+            <p>Open-source AI agents that take on routine work over WhatsApp, in people's own languages. No portal to build, no app to install, and a person signs off on every decision.</p>
+            <a class="link-arrow" href="#givelight">See it with GiveLight <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="pillar" data-reveal data-spotlight>
+            <div class="pillar__top">
+              <span class="pillar__verb">Build</span>
+              <span class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></svg>
+              </span>
+            </div>
+            <h3 class="h3">Custom AI tools</h3>
+            <p>When a problem doesn't fit a platform, our engineers build end to end: scoping, data, deployment and handoff. Past work includes a Delivery Optimizer, EcoTag and a Research Agent.</p>
+            <a class="link-arrow" href="#open-source">Browse the tools <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== IMPACT BAND (placeholders) -->
+    <section class="impact theme-dark" aria-labelledby="impact-title">
+      <div class="container">
+        <div class="impact__head">
+          <h2 class="impact__title" id="impact-title" data-reveal>Impact <em>so far</em></h2>
+          <p class="impact__note" data-reveal>Updated each quarter</p>
+        </div>
+        <!-- PLACEHOLDER NUMBERS: replace each data-count value and remove the .is-placeholder class -->
+        <dl class="impact__grid" data-reveal-group>
+          <div class="impact__stat" data-reveal>
+            <dt class="is-placeholder"><span data-count="00">00</span></dt>
+            <dd>nonprofits served</dd>
+          </div>
+          <div class="impact__stat" data-reveal>
+            <dt class="is-placeholder"><span data-count="000">000</span></dt>
+            <dd>nonprofit staff and leaders trained</dd>
+          </div>
+          <div class="impact__stat" data-reveal>
+            <dt class="is-placeholder"><span data-count="0000">0,000</span></dt>
+            <dd>volunteer engineering hours given</dd>
+          </div>
+          <div class="impact__stat" data-reveal>
+            <dt class="is-placeholder"><span data-count="00">00</span></dt>
+            <dd>open-source tools shipped</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================================================== GIVELIGHT CASE STUDY -->
+    <section class="section givelight" id="givelight">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal><span class="live-dot"></span>First deployment · Live on WhatsApp</p>
+            <h2 class="h2" data-reveal>An intake agent for <em>orphan aid.</em></h2>
+          </div>
+          <p class="lead" data-reveal>
+            GiveLight.org supports thousands of orphaned children in 20 countries. Families apply over WhatsApp, and staff used to check every death certificate by hand. We built an agent that takes applications where families already are, checks each document and flags likely forgeries.
+          </p>
+        </div>
+
+        <div class="gl" data-reveal>
+          <!-- Phone -->
+          <div class="phone" aria-label="Example conversation with the GiveLight intake agent">
+            <div class="phone__notch" aria-hidden="true"></div>
+            <div class="phone__head">
+              <span class="phone__avatar" aria-hidden="true"><img src="assets/img/b2-mark-white.png" alt=""></span>
+              <div><strong>GiveLight</strong><small>orphan-aid agent</small></div>
+            </div>
+            <div class="phone__chat" data-chat>
+              <div class="msg msg--doc msg--out"><span class="doc-lines" aria-hidden="true"><i></i><i></i><i></i></span><span>death_certificate.jpg</span></div>
+              <div class="msg msg--out">My father was Md. Rashed Ali. He died on 3 June 2021 in Nabinpur, Kutubdia, Cox's Bazar. My two younger brothers and I now live with our uncle. Can GiveLight help us?</div>
+              <div class="msg msg--typing" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="msg msg--in">Thank you for sending the document. Your request has been handed to a member of the GiveLight team for review. Your case reference is <b>DC-4CB2-5006-B9D0</b>.</div>
+            </div>
+          </div>
+
+          <!-- Case file -->
+          <div class="case">
+            <div class="case__head">
+              <div>
+                <p class="case__label">Inside the case file · forged test data</p>
+                <p class="case__id">Case DC-4CB2-5006-B9D0</p>
+              </div>
+              <span class="badge badge--amber" data-pop>Needs review</span>
+            </div>
+
+            <div class="case__body">
+              <div class="ring" data-ring="38">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring__track" cx="60" cy="60" r="52"/>
+                  <circle class="ring__bar" cx="60" cy="60" r="52"/>
+                </svg>
+                <div class="ring__label"><strong><span data-count="38">38</span></strong><small>/ 100</small></div>
+              </div>
+              <ul class="checks">
+                <li class="checks__item is-warn"><span>Story check</span><b>Date of death doesn't match the certificate</b></li>
+                <li class="checks__item is-warn"><span>Forgery check</span><b>Looks forged: signs of editing</b></li>
+                <li class="checks__item is-human"><span>Decision</span><b>Made by a GiveLight reviewer, never the agent</b></li>
+              </ul>
+            </div>
+
+            <div class="results">
+              <div class="result">
+                <div class="result__top"><strong><span data-count="90">90</span>%</strong><small>69 of 77</small></div>
+                <div class="bar"><span data-bar="90"></span></div>
+                <p>of test certificates judged correctly</p>
+              </div>
+              <div class="result">
+                <div class="result__top"><strong><span data-count="91">91</span>%</strong><small>49 of 54</small></div>
+                <div class="bar"><span data-bar="91"></span></div>
+                <p>of forgeries caught</p>
+              </div>
+              <div class="result">
+                <div class="result__top"><strong><span data-count="87">87</span>%</strong><small>20 of 23</small></div>
+                <div class="bar"><span data-bar="87"></span></div>
+                <p>of real certificates accepted</p>
+              </div>
+            </div>
+            <p class="source">Test run of Oct 31, 2026, on real and forged certificates from Indonesia, Bangladesh, Pakistan and Morocco. Chat condensed from a real test run.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== ACADEMY / EVENT -->
+    <section class="section academy" id="academy">
+      <div class="academy__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Next event</p>
+          <h2 class="h2" data-reveal>GenAI Academy for Nonprofits, <em>Cohort 2.</em></h2>
+          <p class="lead section-head__lead" data-reveal>
+            Live, volunteer-taught sessions that take nonprofit staff from their first prompt to working tools. Built for executive directors, founders, staff and board members.
+          </p>
+        </div>
+
+        <div class="ticket" data-reveal>
+          <div class="ticket__date" aria-label="Starts Saturday, January 30, 2027">
+            <span class="ticket__month">Jan</span>
+            <span class="ticket__day">30</span>
+            <span class="ticket__year">Sat · 2027</span>
+          </div>
+          <div class="ticket__main">
+            <div class="ticket__tags">
+              <span class="tag">Online</span><span class="tag">Live</span><span class="tag">No coding needed</span><span class="tag">Open Badge on completion</span>
+            </div>
+            <h3 class="ticket__title">Four sessions. Four working tools.</h3>
+            <!-- Countdown target: edit data-countdown to set the session start time -->
+            <div class="countdown" data-countdown="2027-01-30T10:00:00-05:00" aria-live="off">
+              <div><span data-unit="d">00</span><small>days</small></div>
+              <div><span data-unit="h">00</span><small>hours</small></div>
+              <div><span data-unit="m">00</span><small>min</small></div>
+              <div><span data-unit="s">00</span><small>sec</small></div>
+            </div>
+          </div>
+          <div class="ticket__cta">
+            <a class="btn btn--primary btn--lg" href="mailto:benevolent@benevolentbandwidth.org?subject=GenAI%20Academy%20Cohort%202" data-magnetic>Save a seat</a>
+            <a class="btn btn--quiet" href="mailto:benevolent@benevolentbandwidth.org?subject=Bring%20my%20team%20to%20the%20GenAI%20Academy">Bring your whole team</a>
+          </div>
+        </div>
+
+        <ol class="sessions" data-reveal-group>
+          <li class="session" data-reveal>
+            <span class="session__num">01</span>
+            <h3>AI foundations &amp; prompting</h3>
+            <p>How models work, how to give them context, and when not to delegate.</p>
+            <span class="lab">Lab · Donor letter</span>
+          </li>
+          <li class="session" data-reveal>
+            <span class="session__num">02</span>
+            <h3>Vibe coding a useful tool</h3>
+            <p>Describe a tool in plain English, review the plan, test what it does.</p>
+            <span class="lab">Lab · Grant tracker</span>
+          </li>
+          <li class="session" data-reveal>
+            <span class="session__num">03</span>
+            <h3>Build an impact dashboard</h3>
+            <p>Turn a program export into a board-ready dashboard, then check every number.</p>
+            <span class="lab">Lab · Hosted dashboard</span>
+          </li>
+          <li class="session" data-reveal>
+            <span class="session__num">04</span>
+            <h3>Agentic AI with n8n</h3>
+            <p>An agent that reads policy, prices options and waits for human sign-off.</p>
+            <span class="lab">Demo · Workflow agent</span>
+          </li>
+        </ol>
+
+        <div class="method" data-reveal>
+          <p class="method__label">How we teach</p>
+          <ol class="method__steps" data-steps>
+            <li><span class="step">Describe</span></li><li><span class="step">Review the plan</span></li><li><span class="step">Build</span></li><li><span class="step">Test</span></li><li><span class="step">Improve</span></li>
+          </ol>
+          <p class="method__note">Practice on synthetic data, never real records. Every number checked against its source.</p>
+        </div>
+
+        <div class="recap" data-reveal>
+          <div class="recap__intro">
+            <p class="eyebrow">Cohort 1 · Oct 24 – Nov 14, 2026</p>
+            <p class="recap__quote">“From a one-person refugee nonprofit to a <em>$45M health research nonprofit.</em>”</p>
+            <p class="recap__sub">Most were beginners: 7 of 16 had only used AI to ask questions.</p>
+          </div>
+          <dl class="recap__stats">
+            <div><dt data-count="16">16</dt><dd>people signed up</dd></div>
+            <div><dt data-count="11">11</dt><dd>nonprofits and community groups</dd></div>
+            <div><dt data-count="12">12</dt><dd>lead, staff or sit on a board</dd></div>
+            <div><dt data-count="10">10</dt><dd>attended the first session</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== OPEN SOURCE -->
+    <section class="section oss theme-dark" id="open-source">
+      <div class="oss__glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Tools &amp; open source</p>
+            <h2 class="h2" data-reveal>Built in the open, <em>free to use.</em></h2>
+          </div>
+          <div>
+            <p class="lead" data-reveal>Every tool we build is open source under the MIT license. Nonprofits can fork it, adapt it and run it themselves. Every lesson goes back to the sector.</p>
+            <a class="btn btn--ghost" href="https://github.com/benevolentbandwidth/" target="_blank" rel="noopener" data-reveal>
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+              github.com/benevolentbandwidth
+            </a>
+          </div>
+        </div>
+
+        <div class="repos" data-reveal-group>
+          <a class="repo repo--feature" href="https://github.com/benevolentbandwidth/b2-platform-agents" target="_blank" rel="noopener" data-reveal data-spotlight>
+            <div class="repo__head">
+              <span class="repo__name"><span class="repo__owner">benevolentbandwidth /</span> b2-platform-agents</span>
+              <span class="repo__badge">Flagship</span>
+            </div>
+            <h3>b² Agent Platform</h3>
+            <p>Privacy-first AI agents that run 24/7 to take tedious admin work off nonprofit staff. Runs on the channels organizations already use, in the languages their communities speak.</p>
+            <div class="terminal" aria-hidden="true">
+              <p><span class="t-dim">$</span> agent deploy <span class="t-mint">givelight-intake</span> --channel whatsapp</p>
+              <p class="t-dim">› loading policy · 4 countries · 3 languages</p>
+              <p class="t-dim">› guardrails on · human review required</p>
+              <p><span class="t-mint">✓</span> live · listening for new cases<span class="caret"></span></p>
+            </div>
+            <div class="repo__meta"><span><i class="lang lang--py"></i>Python</span><span>MIT</span><span>Nonprofit operations</span></div>
+          </a>
+
+          <a class="repo" href="https://research-aiagent.streamlit.app/" target="_blank" rel="noopener" data-reveal data-spotlight>
+            <div class="repo__head"><span class="repo__name"><span class="repo__owner">bb /</span> researchagent</span><span class="repo__badge repo__badge--live">Try it live</span></div>
+            <h3>Research Agent</h3>
+            <p>Finds, ranks and explains the newest AI papers on arXiv, so practitioners don't miss the work that matters.</p>
+            <div class="repo__meta"><span><i class="lang lang--py"></i>Python</span><span>Access to information</span></div>
+          </a>
+
+          <a class="repo" href="https://github.com/benevolentbandwidth/ecotag" target="_blank" rel="noopener" data-reveal data-spotlight>
+            <div class="repo__head"><span class="repo__name"><span class="repo__owner">bb /</span> ecotag</span></div>
+            <h3>EcoTag</h3>
+            <p>Scan a clothing tag and see the garment's estimated lifecycle carbon emissions, based on materials and origin.</p>
+            <div class="repo__meta"><span><i class="lang lang--ts"></i>TypeScript</span><span>Environment</span></div>
+          </a>
+
+          <a class="repo" href="https://github.com/benevolentbandwidth/delivery-optimizer" target="_blank" rel="noopener" data-reveal data-spotlight>
+            <div class="repo__head"><span class="repo__name"><span class="repo__owner">bb /</span> delivery-optimizer</span></div>
+            <h3>Delivery Optimizer</h3>
+            <p>Upload a list of addresses and get the most efficient delivery order. Saves small businesses time, fuel and emissions.</p>
+            <div class="repo__meta"><span><i class="lang lang--ts"></i>TypeScript</span><span>Logistics</span></div>
+          </a>
+
+          <a class="repo" href="https://github.com/benevolentbandwidth/revive_recycle" target="_blank" rel="noopener" data-reveal data-spotlight>
+            <div class="repo__head"><span class="repo__name"><span class="repo__owner">bb /</span> revive_recycle</span></div>
+            <h3>Revive-or-Recycle</h3>
+            <p>Checks live part and resale prices to tell you whether a broken gadget is worth fixing, cutting e-waste.</p>
+            <div class="repo__meta"><span><i class="lang lang--py"></i>Python</span><span>Environment</span></div>
+          </a>
+
+          <a class="repo" href="https://github.com/benevolentbandwidth/b2-ai-academy" target="_blank" rel="noopener" data-reveal data-spotlight>
+            <div class="repo__head"><span class="repo__name"><span class="repo__owner">bb /</span> b2-ai-academy</span></div>
+            <h3>Academy curriculum</h3>
+            <p>Lesson plans, labs and synthetic datasets from the GenAI Academy, open for any nonprofit or trainer to reuse.</p>
+            <div class="repo__meta"><span><i class="lang lang--html"></i>HTML</span><span>Education</span></div>
+          </a>
+        </div>
+
+        <div class="quotes" aria-label="What people say about the Research Agent">
+          <div class="marquee marquee--slow" data-marquee>
+            <div class="marquee__track">
+              <figure class="quote"><blockquote>“I love the way the agent works. I will keep it in my toolkit.”</blockquote><figcaption>Google engineer</figcaption></figure>
+              <figure class="quote"><blockquote>“This is the tool I didn't know I needed.”</blockquote><figcaption>AI in marketing expert</figcaption></figure>
+              <figure class="quote"><blockquote>“A great use case for an agent that actually earns the name.”</blockquote><figcaption>Reddit reviewer</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== PRINCIPLES -->
+    <section class="section principles" id="principles">
+      <div class="container principles__grid">
+        <div class="principles__intro">
+          <p class="eyebrow" data-reveal>How we work</p>
+          <h2 class="h2" data-reveal>The b² <em>principles.</em></h2>
+          <p class="lead" data-reveal>The rules we hold ourselves to, and the reasons partners and funders trust us with their missions.</p>
+          <a class="link-arrow" href="https://docs.google.com/document/d/1wXAiCFc7k901R__gI42fFIm-_Ok5x-HID5bP4tAPFlE/edit?tab=t.0" target="_blank" rel="noopener" data-reveal>Read our charter <span aria-hidden="true">→</span></a>
+        </div>
+        <ol class="principle-list" data-reveal-group>
+          <li class="principle" data-reveal><span class="principle__n">01</span><div><h3>Problem first</h3><p>We start with the problem, not the technology, and build tools that are practical and easy to adopt.</p></div></li>
+          <li class="principle" data-reveal><span class="principle__n">02</span><div><h3>Privacy is non-negotiable</h3><p>No tracking. We never collect personal data, and we never sell or share it. Nonprofits own their data.</p></div></li>
+          <li class="principle" data-reveal><span class="principle__n">03</span><div><h3>People make the decisions</h3><p>Agents prepare the work. A person approves anything that affects someone's life.</p></div></li>
+          <li class="principle" data-reveal><span class="principle__n">04</span><div><h3>Open source by default</h3><p>Code, docs and decisions are public, so the whole sector benefits from every tool, lesson and failure.</p></div></li>
+          <li class="principle" data-reveal><span class="principle__n">05</span><div><h3>Public benefit over speed</h3><p>We put safety and fairness first and measure success by real-world impact on people.</p></div></li>
+          <li class="principle" data-reveal><span class="principle__n">06</span><div><h3>Neutral and inclusive</h3><p>We take no political positions, and anyone who wants to contribute is welcome.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================================================== ROADMAP + FUNDING -->
+    <section class="section roadmap" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Where we're going</p>
+          <h2 class="h2" data-reveal>From first agent <em>to a library.</em></h2>
+        </div>
+
+        <div class="timeline" data-timeline data-reveal>
+          <div class="timeline__rail"><span class="timeline__fill"></span></div>
+          <ol class="timeline__items">
+            <li class="is-done"><time>May 2026</time><p>b² and GiveLight design the platform</p></li>
+            <li class="is-done"><time>Oct–Nov 2026</time><p>Academy Cohort 1: four live sessions</p></li>
+            <li class="is-done"><time>Oct 31, 2026</time><p>Intake agent scores 90% on its test set</p></li>
+            <li class="is-now"><time>Today</time><p>GiveLight agent live on WhatsApp</p></li>
+            <li><time>Jan 2027</time><p>Academy Cohort 2</p></li>
+            <li><time>Next</time><p>Volunteer management agent</p></li>
+            <li><time>Later</time><p>Pretrained agent library, SMS and Telegram</p></li>
+          </ol>
+        </div>
+
+        <div class="fund" id="fund">
+          <div class="fund__goal" data-reveal>
+            <p class="eyebrow">Our 2027 goal</p>
+            <p class="fund__num"><span data-count="720">720</span></p>
+            <p class="fund__label">nonprofits reached through the Academy in 2027</p>
+            <p class="fund__body">Our lecturers volunteer today, so we run one session a week. Funding lets us run several sessions every week, each led by a different lecturer.</p>
+            <a class="btn btn--primary" href="#partner">Fund this work</a>
+          </div>
+
+          <div class="fund__areas">
+            <p class="eyebrow" data-reveal>What funding makes possible</p>
+            <div class="areas" data-reveal-group>
+              <article class="area" data-reveal data-spotlight>
+                <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 13.8c1.8.7 3 2.6 3 5.2"/></svg></span>
+                <h3>Paid facilitators</h3>
+                <p>Run several Academy sessions a week, each led by a different facilitator.</p>
+              </article>
+              <article class="area" data-reveal data-spotlight>
+                <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.5A4 4 0 0 1 17 18H7Z"/></svg></span>
+                <h3>Model and hosting costs</h3>
+                <p>Keep live agents running for partner nonprofits, at no cost to them.</p>
+              </article>
+              <article class="area" data-reveal data-spotlight>
+                <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg></span>
+                <h3>New pretrained agents</h3>
+                <p>Volunteer management first, then a library of agents nonprofits can adapt.</p>
+              </article>
+              <article class="area" data-reveal data-spotlight>
+                <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
+                <h3>Safety layer</h3>
+                <p>An LLM gateway and guardrails before more partners go live.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== PEOPLE -->
+    <section class="section people" id="people">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Foundation advisors</p>
+            <h2 class="h2" data-reveal>Guided by people who've built <em>AI at scale.</em></h2>
+          </div>
+          <div>
+            <p class="lead" data-reveal>Our advisors have led AI, data and social impact work at some of the world's largest companies and universities. Our volunteer team of engineers, researchers and operators builds the work.</p>
+            <a class="link-arrow" href="legacy.html#team" data-reveal>Meet the full team <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <ul class="advisors" data-reveal-group>
+          <li class="advisor" data-reveal><img src="advisors/nurtekin_savas.jpeg" alt="" loading="lazy" width="400" height="400"><div><h3>Nurtekin Savas</h3><p>Founder · Head of Global Credit Infrastructure, Data &amp; AI, PayPal</p></div></li>
+          <li class="advisor" data-reveal><img src="advisors/dan_loehr.jpeg" alt="" loading="lazy" width="400" height="400"><div><h3>Dan Loehr</h3><p>Assoc. Professor of AI in Climate Change, Georgetown</p></div></li>
+          <li class="advisor" data-reveal><img src="advisors/nicole_depicciotto.jpeg" alt="" loading="lazy" width="400" height="400"><div><h3>Nicole de Picciotto</h3><p>Founder, NdP Coaching · Former COO, DataKind</p></div></li>
+          <li class="advisor" data-reveal><img src="advisors/kim_rees.jpeg" alt="" loading="lazy" width="400" height="400"><div><h3>Kim Rees</h3><p>Senior Director, UX, Google Cloud</p></div></li>
+          <li class="advisor" data-reveal><img src="advisors/yichen_tu.jpeg" alt="" loading="lazy" width="400" height="400"><div><h3>Yi-Chen Tu</h3><p>Managing VP of Data &amp; Data Science, Capital One</p></div></li>
+          <li class="advisor" data-reveal><img src="advisors/lekshmi_venu.jpeg" alt="" loading="lazy" width="400" height="400"><div><h3>Lekshmi Venu</h3><p>Chief Product Officer, Shopt AI · Former EIR, Allen Institute for AI</p></div></li>
+          <li class="advisor" data-reveal><img src="advisors/koen_powels.jpeg" alt="" loading="lazy" width="400" height="400"><div><h3>Koen Pauwels</h3><p>Distinguished Professor of Marketing, Northeastern</p></div></li>
+          <li class="advisor" data-reveal><img src="advisors/sasha_tomic.jpeg" alt="" loading="lazy" width="400" height="400"><div><h3>Sasha Tomic</h3><p>Associate Dean, Economics &amp; Analytics, Boston College</p></div></li>
         </ul>
-    </div>
+      </div>
+    </section>
 
-    <div style="margin-top: 60px;"></div>
+    <!-- ===================================================== PARTNER CTA -->
+    <section class="partner theme-dark" id="partner">
+      <canvas class="partner__canvas" data-signal data-signal-variant="soft" aria-hidden="true"></canvas>
+      <div class="container partner__inner">
+        <img class="partner__mark" src="assets/img/b2-mark-white.png" alt="" width="72" height="68" data-reveal>
+        <h2 class="partner__title" data-reveal>Partner <em>with us.</em></h2>
+        <p class="lead partner__lead" data-reveal>Fund it, teach it, build it, or bring us a problem worth solving. Every partnership starts with a conversation.</p>
 
-    <!-- ORGANIZATIONAL STRUCTURE -->
-    <div class="wide-container" style="background-color: #fff; border-radius: 12px; padding: 60px 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-        <h2 class="section-title">Our Organizational Formation</h2>
-        <div class="org-structure">
-            <div class="org-card">
-                <div class="org-badge">1</div>
-                <h4>Foundation Advisors</h4>
-                <p>Stewards of the foundation</p>
-            </div>
-            <div class="org-card">
-                <div class="org-badge">2</div>
-                <h4>Benevolent Team</h4>
-                <p>AI engineers, researchers, and operators executing our projects</p>
-            </div>
-            <div class="org-card">
-                <div class="org-badge">3</div>
-                <h4>Nonprofit Partners</h4>
-                <p>Mission-driven organizations we build with and for</p>
-            </div>
-        </div>
-    </div>
-
-    <div style="margin-top: 60px;"></div>
-
-    <!-- ROLES OF FOUNDATION ADVISORS -->
-    <div class="wide-container" style="background-color: #fff; border-radius: 12px; padding: 60px 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-        <h2 class="section-title">Role of Foundation Advisors</h2>
-        <div class="roles-grid">
-            <div class="role-card">
-                <h3>Strategic Oversight & Guidance</h3>
-                <ul>
-                    <li>Review the project portfolio</li>
-                    <li>Steer the health/engagement/impact of the foundation</li>
-                    <li>Ensure the organization is living by its mission, vision, and principles</li>
-                </ul>
-            </div>
-            <div class="role-card">
-                <h3>Connection & Growth</h3>
-                <ul>
-                    <li>Identify new ideas</li>
-                    <li>Connect the foundation with nonprofit partners and contributors</li>
-                    <li>Help open doors and unblock the organization</li>
-                </ul>
-            </div>
-            <div class="role-card">
-                <h3>Member Engagement</h3>
-                <ul>
-                    <li>Ensure all members are engaged and benefiting from their participation</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div style="margin-top: 60px;"></div>
-
-    <!-- TEAM SECTION - FOUNDATION ADVISORS -->
-    <div id="team" class="wide-container" style="background-color: #fff; padding: 60px 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-        <h2 class="section-title">Benevolent Foundation Advisors</h2>
-        <div class="team-grid">
-            <div class="team-member">
-                <img src="advisors/dan_loehr.jpeg" alt="Dan Loehr" class="avatar">
-                <h4>Dan Loehr</h4>
-                <p class="role">Associate Professor of AI in Climate Change, Georgetown University</p>
-                <p>Previously: VP of Data Science, Capital One. Chief Engineer, Department Head, MITRE</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/nicole_depicciotto.jpeg" alt="Nicole de Picciotto" class="avatar">
-                <h4>Nicole de Picciotto</h4>
-                <p class="role">Founder, NdP coaching</p>
-                <p>Previously: VP of Community Investing and Impact, Capital One. COO, DataKind</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/koen_powels.jpeg" alt="Koen Powels" class="avatar">
-                <h4>Koen Powels</h4>
-                <p class="role">Distinguished Professor of Marketing and Assoc Dean of Research, Northeastern University</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/yichen_tu.jpeg" alt="Yi-Chen Tu" class="avatar">
-                <h4>Yi-Chen Tu</h4>
-                <p class="role">Managing VP of Data and Data Science, Capital One</p>
-                <p>Previously: Dir of Research, Travelers</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/sasha_tomic.jpeg" alt="Aleksandar (Sasha) Tomic" class="avatar">
-                <h4>Aleksandar (Sasha) Tomic</h4>
-                <p class="role">Associate Dean and Program Director for Economics and Analytics, Boston College</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/nurtekin_savas.jpeg" alt="Nurtekin Savas" class="avatar">
-                <h4>Nurtekin Savas</h4>
-                <p class="role">Founder, The Benevolent Bandwidth Foundation</p>
-                <p>Head of Global Credit Infrastructure, Data and AI, PayPal</p>
-                <p>Previously: Head of Enterprise AI, Capital One and Fidelity Investments. Head of ML and Data, Amazon Payments.</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/gabriel_safar.jpeg" alt="Gabriel Safar" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">GS</div>
-                <h4>Gabriel Safar</h4>
-                <p class="role">Head of Real Estate Solutions, Proxet. Managing Principal, Line Advisors. Attorney at Law</p>
-                <p>Previously: Co-Founder and CEO, LeasePilot</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/lekshmi_venu.jpeg" alt="Lekshmi Venu" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">LV</div>
-                <h4>Lekshmi Venu</h4>
-                <p class="role">Chief Product Officer, Shopt AI and paPAyaRx Solutions</p>
-                <p>Previously: CEO and Co-Founder, MajorBoost. Entrepreneur In Residence, Allen Institute for AI (AI2). Global Head of Product, Design, ML, and Data, Amazon Payments</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/kim_rees.jpeg" alt="Kim Rees" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">KR</div>
-                <h4>Kim Rees</h4>
-                <p class="role">Senior Director, UX Google Cloud</p>
-                <p>Previously: AI and Data Experience Design, JP Morgan Chase and Capital One</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/arvind_sharma.jpeg" alt="Arvind Sharma" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">AS</div>
-                <h4>Arvind Sharma</h4>
-                <p class="role">Secretary/Clerk, The Benevolent Bandwidth Foundation</p>
-                <p>Assistant Professor of the Practice in Applied Economics, Boston College</p>
-                <p>Previously: Macroeconomics Instructor, Northeastern University</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/ernie_borhan.jpeg" alt="Ernie Borhan" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">EB</div>
-                <h4>Ernie Borhan</h4>
-                <p class="role">Treasurer, The Benevolent Bandwidth Foundation</p>
-                <p>Executive Coach</p>
-                <p>Previously: Vice President of Global Client Optimization, Visa</p>
-            </div>
-        </div>
-    </div>
-
-    <div style="margin-top: 60px;"></div>
-
-    <!-- BENEVOLENT TEAM SECTION -->
-    <div class="wide-container" style="background-color: #fff; border-radius: 12px; padding: 60px 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-        <h2 class="section-title">Benevolent Team</h2>
-        <p style="text-align: center; max-width: 700px; margin: 0 auto 40px; font-size: 1.05rem; color: #555; line-height: 1.8;">Our team of AI engineers, researchers, and operators builds and deploys the tools that power our nonprofit partners' missions.</p>
-        <div class="team-grid">
-            <div class="team-member">
-                <img src="advisors/kirill_kovalenko.jpeg" alt="Kirill Kovalenko" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">KK</div>
-                <h4>Kirill Kovalenko</h4>
-                <p class="role">Product Manager, CodeLab. UC Davis</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/mishel_horta.jpeg" alt="Mishel Horta" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">MH</div>
-                <h4>Mishel Horta</h4>
-                <p class="role">AI Engineer</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/theresa_bedeau.jpeg" alt="Theresa Bedeau" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">TB</div>
-                <h4>Theresa Bedeau</h4>
-                <p class="role">Nonprofit Partnerships</p>
-                <p>Founder, Solaria Strategy. Member of the Board of Directors, Association of Enterprise Opportunity</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/shovon_sengupta.jpeg" alt="Shovon Sengupta Ph.D." class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">SS</div>
-                <h4>Shovon Sengupta Ph.D.</h4>
-                <p class="role">AI Researcher</p>
-                <p>Director of AI, Fidelity Investments. Previously: Manager of Advanced Analytics, Bank of America</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/alex_gardiner.jpeg" alt="Alex Gardiner" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">AG</div>
-                <h4>Alex Gardiner</h4>
-                <p class="role">UC Davis Computer Science Student</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/kirss_bliss.jpeg" alt="Kirss Bliss" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">KB</div>
-                <h4>Kirss Bliss</h4>
-            </div>
-            <div class="team-member">
-                <img src="advisors/eman_cickusic.jpeg" alt="Eman Cickusic" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">EC</div>
-                <h4>Eman Cickusic</h4>
-                <p class="role">DevOps and AI Solutions Engineer</p>
-                <p>Applied Psychometrics. Founding Infrastructure Engineer</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/donna_vakharia.jpeg" alt="Donna Vakharia" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">DV</div>
-                <h4>Donna Vakharia</h4>
-                <p class="role">Director, Risk Architecture. PayPal</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/kalanand_mishra.jpeg" alt="Kalanand Mishra" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">KM</div>
-                <h4>Kalanand Mishra</h4>
-                <p class="role">Director, Applied AI. Capital One</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/trevor_petrin.jpeg" alt="Trevor Petrin" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">TP</div>
-                <h4>Trevor Petrin</h4>
-                <p class="role">Implementation Consultant, Fast Enterprises, LLC</p>
-            </div>
-            <div class="team-member">
-                <img src="advisors/ankit_gole.jpeg" alt="Ankit Gole" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="avatar-placeholder" style="display: none;">AGo</div>
-                <h4>Ankit Gole</h4>
-                <p class="role">Agentic AI Engineer, AI Researcher</p>
-            </div>
-        </div>
-    </div>
-
-    <div style="margin-top: 60px;"></div>
-
-    <!-- OUR APPROACH & FOCUS AREAS -->
-    <div class="wide-container" style="background-color: #fff; border-radius: 12px; padding: 60px 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-        <h2 class="section-title">Our Approach</h2>
-        <p style="color: var(--text); line-height: 1.8; margin-bottom: 20px;">Trillions of dollars are flowing into AI. Yet the organizations doing the most important work in the world -- nonprofits, NGOs, community programs -- are largely being left behind. They lack the resources, the technical talent, and the infrastructure to adopt AI on their own terms.</p>
-
-        <p style="color: var(--text); line-height: 1.8; margin-bottom: 20px;">We exist to change that. The Benevolent Bandwidth Foundation builds AI tools and platforms specifically for the nonprofit sector. We don't consult -- we build, deploy, and stand behind what we create.</p>
-
-        <p style="color: var(--text); line-height: 1.8; margin-bottom: 25px;">Our approach is grounded in three commitments:</p>
-        <ul style="color: var(--text); line-height: 1.9; margin-left: 30px; margin-bottom: 25px;">
-            <li><strong>Build with, not for:</strong> We partner deeply with the nonprofits we serve, embedding ourselves in their operations to understand what they actually need -- not what we assume they need</li>
-            <li><strong>Practical over perfect:</strong> We ship tools that work today, in the channels and workflows nonprofits already use, and we iterate from there</li>
-            <li><strong>Open by default:</strong> We share our work openly so the entire sector benefits -- every tool, every lesson, every failure</li>
-        </ul>
-
-        <p style="color: var(--text); line-height: 1.8; margin-top: 25px;">We are not building AI for AI's sake. We are deploying AI engineers and researchers to solve real operational problems in marketing, volunteer management, fundraising, communications, and program delivery -- so nonprofit leaders can spend less time on administration and more time on impact.</p>
-    </div>
-
-    <div style="margin-top: 60px;"></div>
-
-    <!-- ACTIVE PROJECTS -->
-    <div id="projects" class="wide-container" style="background-color: #fff; border-radius: 12px; padding: 60px 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-        <h2 class="section-title">Our Work</h2>
-
-        <h3 style="font-family: 'Crimson Pro', serif; font-size: 1.6rem; color: var(--primary); margin-bottom: 24px; margin-top: 10px;">Core Projects</h3>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>b2 Agentic OS Platform</h3>
-                <p style="color: #555; line-height: 1.7; font-weight: bold; margin-bottom: 15px;">Problem domain: Nonprofit Operations</p>
-                <p>The b2 Agentic OS is an open-source AI platform purpose-built for nonprofits and NGOs. It automates the operations that consume nonprofit staff -- marketing, volunteer management, donor communications, program workflows, and more. The platform runs over the channels organizations already use, speaks the languages their communities speak, and is designed from the ground up to be private, extensible, and humanitarian by default. Any NGO, aid organization, or community program can deploy AI workflows and agents without a technical team. For our first deployment, we are partnering with GiveLight.org to bring this platform to life in the field.</p>
-            </div>
-            <div class="project-card">
-                <h3>AI Academy for Nonprofits</h3>
-                <p style="color: #555; line-height: 1.7; font-weight: bold; margin-bottom: 15px;">Problem domain: Education & Capacity Building</p>
-                <p>The AI Academy for Nonprofits is a hands-on program designed for executive directors, founders, and organizational leaders who want to put AI to work -- today. No technical background required. In just a few hours, participants go from understanding how AI actually works to building live automations, writing better prompts, and leaving with a prioritized AI strategy tailored to their organization. Every session is practical, grounded in real nonprofit challenges, and every participant walks away with something they can use immediately. We work directly with cohorts of nonprofit leaders and also partner with foundations and intermediaries to deliver the program at scale.</p>
-            </div>
-            <div class="project-card">
-                <h3>Custom AI Solutions</h3>
-                <p style="color: #555; line-height: 1.7; font-weight: bold; margin-bottom: 15px;">Problem domain: Bespoke Nonprofit Needs</p>
-                <p>Some nonprofit challenges don't fit a general platform. For organizations with specific, high-impact needs, we deploy AI engineers and researchers to build custom solutions end-to-end -- from problem scoping and data strategy through to deployment and handoff. We work selectively with nonprofits where AI can create significant operational or mission leverage, and where we can build something that lasts. If you're a nonprofit leader with a problem that AI might solve, we'd like to hear from you.</p>
-                <div style="margin-top: 20px;">
-                    <a href="https://docs.google.com/forms/d/1JCeX_p8Zzsg2FGJw3Z60OV-qwlIaP7EBGSNStcCvLdY/edit" target="_blank" class="btn btn-primary" style="display: inline-block; font-size: 0.9rem; padding: 10px 25px;">Work With Us →</a>
-                </div>
-            </div>
+        <div class="paths" data-reveal-group>
+          <a class="path" href="mailto:benevolent@benevolentbandwidth.org?subject=Funding%20Benevolent%20Bandwidth" data-reveal data-spotlight>
+            <span class="path__kicker">For funders</span>
+            <h3>Fund the work</h3>
+            <p>Back the Academy, keep agents running, or sponsor a new agent for the sector.</p>
+            <span class="path__go">Talk to us about funding <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="path" href="https://docs.google.com/forms/d/1JCeX_p8Zzsg2FGJw3Z60OV-qwlIaP7EBGSNStcCvLdY/viewform" target="_blank" rel="noopener" data-reveal data-spotlight>
+            <span class="path__kicker">For volunteers</span>
+            <h3>Give your skills</h3>
+            <p>Engineers, researchers, designers and teachers: build agents or lead an Academy session.</p>
+            <span class="path__go">Apply to volunteer <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="path" href="mailto:benevolent@benevolentbandwidth.org?subject=A%20problem%20AI%20might%20solve" data-reveal data-spotlight>
+            <span class="path__kicker">For nonprofits</span>
+            <h3>Bring us a problem</h3>
+            <p>Tell us what eats your team's time. We'll tell you honestly whether AI can help.</p>
+            <span class="path__go">Start a conversation <span aria-hidden="true">→</span></span>
+          </a>
         </div>
 
-        <h3 style="font-family: 'Crimson Pro', serif; font-size: 1.6rem; color: var(--primary); margin-bottom: 24px; margin-top: 50px;">Sample Projects</h3>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>Orphan Identification Agent for GiveLight</h3>
-                <p style="color: #555; line-height: 1.7; font-weight: bold; margin-bottom: 15px;">Problem domain: Humanitarian Aid</p>
-                <p>GiveLight.org sponsors orphaned and vulnerable children in conflict and poverty-affected regions. Identifying children who qualify for sponsorship -- and verifying their status -- is an intensely manual, document-heavy process prone to delay and error. We built an agentic AI system that ingests case files, field reports, and registration documents to identify and prioritize candidates for sponsorship, dramatically reducing the time between a child's need and the support they receive.</p>
-            </div>
-            <div class="project-card">
-                <h3>Research Agent</h3>
-                <p style="color: #555; line-height: 1.7; font-weight: bold; margin-bottom: 15px;">Problem domain: Access to Information</p>
-                <p>Too many important papers get lost in the noise. Most researchers and practitioners cannot reliably scan what is new recently in their area, find truly promising work, and trust that they did not miss something big. This agent helps with this problem by finding, ranking, and explaining recent AI papers on arxiv.org.</p>
-                <div style="margin-top: 20px;">
-                    <a href="https://research-aiagent.streamlit.app/" target="_blank" class="btn btn-primary" style="display: inline-block; font-size: 0.9rem; padding: 10px 25px;">Try It Now →</a>
-                </div>
-                <div class="testimonials">
-                    <div class="testimonial">
-                        "I love the way the agent works. I will keep it in my toolkit"
-                        <div class="testimonial-author">-- Google Engineer</div>
-                    </div>
-                    <div class="testimonial">
-                        "This is the tool I didn't know I needed"
-                        <div class="testimonial-author">-- AI in Marketing Expert</div>
-                    </div>
-                    <div class="testimonial">
-                        "This is a great use case for an agent that actually earns the name"
-                        <div class="testimonial-author">-- A Reddit reviewer</div>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card">
-                <h3>EcoTag: The Garment Emissions Scanner</h3>
-                <p style="color: #555; line-height: 1.7; font-weight: bold; margin-bottom: 15px;">Problem domain: Environmental Impact</p>
-                <p>EcoTag is a smartphone app that empowers consumers to make sustainable choices by revealing the hidden environmental cost of their clothing. Using Optical Character Recognition (OCR) to scan garment tags, the tool calculates estimated lifecycle carbon emissions based on materials and origin. This provides shoppers with immediate, actionable data on the carbon footprint of their potential purchases.</p>
-            </div>
-            <div class="project-card">
-                <h3>Delivery Optimizer</h3>
-                <p style="color: #555; line-height: 1.7; font-weight: bold; margin-bottom: 15px;">Problem domain: Logistics</p>
-                <p>The Delivery Optimizer helps local businesses like florists and dry cleaners eliminate the waste of manual route planning. Owners simply upload a list of addresses to the web tool, which uses open-source algorithms to generate the most efficient delivery order. This streamlined process saves time and fuel while reducing the carbon footprint of local logistics.</p>
-            </div>
-            <div class="project-card">
-                <h3>The Revive-or-Recycle Scanner</h3>
-                <p style="color: #555; line-height: 1.7; font-weight: bold; margin-bottom: 15px;">Problem domain: Environmental Impact</p>
-                <p>People don't know if fixing old gadgets is worth the cost, so e-waste accumulates. This economic triage tool queries live marketplaces for part and resale prices to advise consumers whether to repair or recycle their old or broken electronics, helping reduce environmental waste while saving money.</p>
-            </div>
-        </div>
+        <a class="btn btn--primary btn--xl" href="mailto:benevolent@benevolentbandwidth.org?subject=Partnering%20with%20Benevolent%20Bandwidth" data-magnetic data-reveal>
+          benevolent@benevolentbandwidth.org
+        </a>
+      </div>
+    </section>
+  </main>
 
-        <div style="text-align: center; margin-top: 40px;">
-            <a href="https://github.com/benevolentbandwidth/" class="btn btn-outline" target="_blank">View on GitHub</a>
-        </div>
+  <!-- ===================================================== FOOTER -->
+  <footer class="footer theme-dark">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="nav__brand" href="#top">
+          <img src="assets/img/b2-mark-white.png" alt="" width="34" height="32">
+          <span class="nav__wordmark">Benevolent Bandwidth</span>
+        </a>
+        <p>We teach nonprofit teams to use AI, and we build the AI agents and tools they need.</p>
+        <p class="footer__heart">Built with <span aria-label="love">♥</span> for humanity</p>
+      </div>
+      <nav class="footer__col" aria-label="Programs">
+        <h3>Programs</h3>
+        <a href="#academy">GenAI Academy</a>
+        <a href="#givelight">Agent Platform</a>
+        <a href="#open-source">Open-source tools</a>
+      </nav>
+      <nav class="footer__col" aria-label="Organization">
+        <h3>Foundation</h3>
+        <a href="#principles">Principles</a>
+        <a href="#people">Advisors</a>
+        <a href="legacy.html#team">Team</a>
+        <a href="https://docs.google.com/document/d/1wXAiCFc7k901R__gI42fFIm-_Ok5x-HID5bP4tAPFlE/edit?tab=t.0" target="_blank" rel="noopener">Charter</a>
+      </nav>
+      <nav class="footer__col" aria-label="Connect">
+        <h3>Connect</h3>
+        <a href="mailto:benevolent@benevolentbandwidth.org">Email</a>
+        <a href="https://github.com/benevolentbandwidth/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://benevolentbandwidth.slack.com" target="_blank" rel="noopener">Slack</a>
+        <a href="https://docs.google.com/forms/d/1JCeX_p8Zzsg2FGJw3Z60OV-qwlIaP7EBGSNStcCvLdY/viewform" target="_blank" rel="noopener">Volunteer</a>
+      </nav>
     </div>
+    <div class="container footer__legal">
+      <p>© 2026 The Benevolent Bandwidth Foundation, Inc. · A Massachusetts nonprofit corporation and registered 501(c)(3).</p>
+      <p><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></p>
+    </div>
+    <p class="footer__giant" aria-hidden="true">b²</p>
+  </footer>
 
-    <div style="margin-top: 60px;"></div>
-
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; The Benevolent Bandwidth Foundation, Inc. · Massachusetts Nonprofit Corporation. All rights reserved.</p>
-        <p style="margin: 15px 0;">
-            <a href="mailto:benevolent@benevolentbandwidth.org">Contact</a> •
-            <a href="https://github.com/benevolentbandwidth/" target="_blank">GitHub</a> •
-            <a href="https://benevolentbandwidth.slack.com" target="_blank">Slack</a> •
-            <a href="https://docs.google.com/forms/d/1JCeX_p8Zzsg2FGJw3Z60OV-qwlIaP7EBGSNStcCvLdY/edit" target="_blank">Collaborate</a> •
-            <a href="terms.html">Terms</a> •
-            <a href="privacy.html">Privacy</a>
-        </p>
-        <p style="font-size: 0.9rem; margin-top: 10px;">Built with ❤️ for humanity</p>
-    </footer>
-
-    <script>
-        function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-        }
-    </script>
-
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>
